@@ -1,0 +1,631 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{Local statistics and selection of density one half in directed exclusion on the half-line}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For directed exclusion on the half-line with a closed endpoint, we prove a law of large numbers for spatial averages of every bounded local observable at each specified positive Euler time. The initial laws need only have a limiting density profile. The local averages converge in mean to Bernoulli averages at the entropy solution with exterior density one half. This solution becomes identically one half on every bounded interval in finite time if and only if both the initial particle mass and the initial hole mass are infinite. For every fixed configuration with infinitely many particles and holes, a uniform restart estimate gives the fair Bernoulli averages when microscopic time tends to infinity first. A stationary one-particle law refutes the quantifier as written in Conjecture~1.2 of Saada, Sau and Shapira. The fluctuation question for stationary laws with infinitely many particles and holes remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\leavevmode\phantomsection\label{def:model}Write $\Z$ for the integers and $\R$ for the real line. On $\N^*=\{1,2,\ldots\}$ let $\eta$ denote a configuration and write $\eta_s(i)\in\{0,1\}$ for the occupation of site $i$ at microscopic time $s$. At every possible starting site the replacements
+\[
+ 10\longrightarrow01,\qquad 01\longrightarrow10,\qquad
+ 110\longrightarrow011,\qquad 001\longrightarrow100
+\]
+have rate one each when applicable. Only moves wholly in $\N^*$ occur. This is the closed wall convention for the directed exclusion process (DEP). A particle is a one and a hole is a zero. Particles and holes play symmetric roles, although the two directions of space do not.
+
+\leavevmode\phantomsection\label{def:flux}On $\Z$ the product law $\nu_r$ of independent Bernoulli bits of density $r$ is invariant \cite[Proposition 2.3]{sss}. In particular $\nu_c$ denotes the fair product law. The mean current to the right under $\nu_r$ is
+\[
+ F(r)=2r(1-r)(2r-1),\qquad c=1/2 .
+\]
+Here $F'(r)=1-12(r-c)^2$ and $F''(r)=12-24r$. The nearest exchanges cancel in expectation and each longer move crosses two cuts. Below $c$ the current points to the wall, and above $c$ it points away. Shapira and Wiese \cite[\S2.1]{sw} predicted selection of the interior zero of the current. Saada, Sau and Shapira \cite[\S1.3]{sss} ask under what space-time scaling a generic initial profile approaches a full-line invariant state of density $c$ in the long run. We use version 3 of their paper.
+
+We study the law of a finite word seen from a uniformly sampled site. At a specified positive Euler time, spatial averages determine this law even for dependent initial bits (Theorem~\ref{th:local}). Two distinct supply conditions govern the long-time question. When the Euler limit comes first, the initial profile must supply infinite mass of each color (Theorem~\ref{th:select}). When time comes first, it suffices that the initial configuration contain infinitely many bits of each color. Theorem~\ref{th:late} gives a uniform estimate with a waiting time determined by the initial positions of the required particles and holes. For example, particles at the perfect squares have zero Euler density and still satisfy the latter condition.
+
+The stationary fluctuation conjecture in \cite[Conjecture 1.2]{sss} excludes the two constant configurations. The stationary one-particle law in Proposition~\ref{prop:counter} refutes the quantifier as written. The fluctuation scale and the Gaussian limit on the sector with infinitely many particles and holes remain open.
+
+\leavevmode\phantomsection\label{def:assoc}Let $L$ tend to infinity through positive integers. We call initial laws, independent of the driving clocks, \emph{associated} to a measurable $u_0:[0,\infty)\to[0,1]$ if for every continuous compactly supported $f$ on the closed ray,
+\begin{equation}\label{eq:assoc}
+ L^{-1}\sum_{i\ge1}f(i/L)\eta_0(i)
+ \xrightarrow{\Prob}\int_0^\infty f(x)u_0(x)\,dx .
+\end{equation}
+\leavevmode\phantomsection\label{def:prob}We write $\Prob$ for probability, $\xrightarrow{\Prob}$ for convergence in probability and $\E$ for expectation. The laws can vary with $L$. Independent bits of means $L\int_{(i-1)/L}^{i/L}u_0(x)\,dx$ suffice by uniform continuity and a variance bound of order $1/L$. Point samples would give all ones for the indicator of the rationals, which represents the zero profile.
+
+\leavevmode\phantomsection\label{def:solution}Let $u$ be the full-line Kruzhkov entropy solution
+\begin{equation}\label{eq:pde}
+ u_t+\partial_x F(u)=0,\qquad
+ u(0,x)=\begin{cases}c&x<0,\\u_0(x)&x>0.\end{cases}
+\end{equation}
+We use the representative continuous in time in local $L^1$. Statements about spatial values at a given time hold almost everywhere. \leavevmode\phantomsection\label{def:integrals}Write
+\[
+ H_i(s)=\sum_{j=1}^i\eta_s(j),\quad H_0=0,\qquad
+ U(t,x)=\int_0^x u(t,y)\,dy .
+\]
+
+\begin{theorem}[Closed wall]\label{th:wall}\leavevmode\phantomsection\label{def:euler}
+Under \eqref{eq:assoc}, for all finite $X,T>0$,
+\begin{equation}\label{eq:wall}
+ \sup_{0\le t\le T,\ 0\le x\le X}
+ \left|L^{-1}H_{\lfloor Lx\rfloor}(Lt)-U(t,x)\right|
+ \longrightarrow 0
+\end{equation}
+in probability and in mean. The solution equals $c$ to the left of the wall and has zero flux through it in the weak conservation law.
+\end{theorem}
+
+\begin{example}\label{ex:shock}\leavevmode\phantomsection\label{def:shock}
+For constant $u_0=r\ne c$ the shock speed is $a(r)=4r(1-r)$. The states are $c$ for $0<x<a(r)t$ and $r$ for $x>a(r)t$. Indeed $F(r)/(r-c)=a(r)$, and $F''(r)=12-24r$ gives the entropy chord condition on either side of $c$. For $r=c$ the solution is constant. At $r=1/4$,
+\[
+ U(t,x)=\min\{x/2,\ x/4+3t/16\}.
+\]
+Thus the limiting mass on $(0,1)$ reaches $1/2$ at time $4/3$. At each finite time the far field still has density $1/4$.
+\end{example}
+
+\leavevmode\phantomsection\label{def:windows}For $I=[a,b]$ with $0\le a<b<\infty$, and a bounded function $g$ depending on finitely many bits (a cylinder function), put
+\[
+ (\tau_i\eta)(j)=\eta(i+j),\qquad
+ A_L(s,I,g)=L^{-1}\sum_{i\ge1:\ i/L\in I}g(\tau_i\eta_s).
+\]
+Fill sites at or left of zero by zeros. Any other filling changes at most a bounded number of summands. \leavevmode\phantomsection\label{def:expect}Write $\nu_r(g)$ for expectation and $|I|=b-a$.
+
+\leavevmode\phantomsection\label{def:line}On the full line take any bounded interval $I\subset\R$ and set
+\[
+ A_L^{\Z}(s,I,g)=L^{-1}\sum_{i\in\Z:\ i/L\in I}g(\tau_i\eta_s).
+\]
+There is no filling. Association on the line means \eqref{eq:assoc} with the sum over $\Z$ and the integral over $\R$. Here $u$ solves the Cauchy problem with the actual initial profile $u_0$ on all of $\R$.
+
+\begin{theorem}[Local statistics at a specified time]\label{th:local}\leavevmode\phantomsection\label{def:local}
+Under \eqref{eq:assoc}, for every deterministic $t_L\to t>0$,
+\begin{equation}\label{eq:local}
+ A_L(Lt_L,I,g)\ \longrightarrow\ \int_I\nu_{u(t,x)}(g)\,dx
+ \qquad\text{in }L^1 .
+\end{equation}
+For full-line initial laws associated to any measurable $u_0:\R\to[0,1]$, \eqref{eq:local} holds with $A_L^{\Z}$ and the corresponding full-line solution, for every bounded interval $I\subset\R$.
+\end{theorem}
+
+\begin{theorem}[Two-supply criterion]\label{th:select}\leavevmode\phantomsection\label{def:supply}
+The following are equivalent. In the third assertion, vague convergence means convergence against continuous compactly supported tests.
+\begin{enumerate}
+\item Both $\int_0^\infty u_0(x)\,dx$ and $\int_0^\infty (1-u_0(x))\,dx$ are infinite.
+\item For every $X>0$, at every sufficiently large time, $u(t,\cdot)=c$ on $(0,X)$.
+\item The measures $u(t,x)\,dx$ on the ray converge vaguely to $c\,dx$ as $t\to\infty$.
+\end{enumerate}
+\leavevmode\phantomsection\label{def:delta}If $\delta\le u_0\le 1-\delta$ with $0<\delta\le c$, then $u(t,x)=c$ for $0<x<4\delta(1-\delta)t$. The uniform speed is optimal for $\delta<c$.
+\end{theorem}
+
+In particular, under the first condition and \eqref{eq:assoc},
+\begin{equation}\label{eq:order}
+ \lim_{t\to\infty}\limsup_{L\to\infty}
+ \E\big|A_L(Lt,I,g)-|I|\nu_c(g)\big|=0 .
+\end{equation}
+\leavevmode\phantomsection\label{def:word}Here the Euler limit comes first. For indicators of words on a fixed finite set, divide by the number of sampled sites in units of $L$. The resulting law around a uniform site, conditional on the configuration, converges in probability in total variation to the fair product marginal, since there are only finitely many words. A flat profile alone would allow alternating bits, which have no adjacent ones at time zero. Neither convergence at an individual site nor convergence under arbitrary joint limits follows from \eqref{eq:order}.
+
+\subsection*{Relation to earlier work}
+Saada, Sau and Shapira \cite[Propositions 2.3--2.4, Theorem 3.1]{sss} proved the full-line invariant-law results and Euler limit used here. Their constructive approach follows Bahadoran, Guiol, Ravishankar and Saada \cite{construct,bgrs}. Their Corollaries 4.3--4.4 and Proposition 4.5 give attractiveness, one-sided cumulative stability for finite configurations and finite propagation. For product Riemann data their Theorem 5.3 gives local equilibrium at continuity points. Our result for general associated laws averages over space. The pointwise question in their Remark 3.2 remains open.
+
+Bahadoran \cite[\S4.1, Lemmas 4.5--4.6, (35)--(38)]{block} proved a microscopic comparison of prefix masses in terms of the current through the origin. We adapt it to the two-way closed wall for DEP. The exterior state of density $c$ keeps the macroscopic current zero for every right profile. The blockage hydrodynamic theorem in \cite{block} requires a perturbation that slows rightward motion and a nonnegative bulk flux (Assumptions 2.1--2.2). Suppressing a left jump can leave a particle farther right, and $F(1/4)=-3/16$. The microscopic comparison uses neither restriction. Lemmas 5.2 and 5.5 there concern the macroscopic comparison and the bulk current limit.
+
+For weakly asymmetric bridges Labb\'e \cite[pp.~8--9]{labbe} explains the use of exterior densities one and zero. \leavevmode\phantomsection\label{def:asep}For the asymmetric simple exclusion process (ASEP) on a segment, Labb\'e and Lacoin \cite[Theorem 4, Remarks 7 and 14]{ll} discuss the reverse exterior states and prove finite-time stabilization to a packed interval. Xu \cite[Theorem 2.8, Remark 2.9]{xu} obtains endpoint densities in $\{0,1\}$ for segment ASEP with weak reservoirs. Bahadoran's reservoir dynamics \cite{reservoir} average over exterior states and permit exchanges across the boundary. Da Cunha and Xu \cite{dc} treat facilitated exclusion with closed boundaries by a mapping to simple exclusion. The bounded-domain theory of B\"urger, Frid and Karlsen \cite[Theorems 2--4]{bfk} includes existence and contraction for zero-flux problems. Their large-time sign condition fails for our cubic. Here the selected density is an interior root and the two supply integrals on the unbounded ray determine whether stabilization occurs.
+
+For the infinite-range Toom dynamics, Barkema, Ferrari, Lebowitz and Spohn \cite{bf} relate anchoring to current selection, and Crawford, De Roeck and Kozma \cite[Theorem 1.2]{toom} prove convergence far from the boundary to a product law. In multispecies ASEP, reflecting finite segments \cite{bs} and half-lines with boundary input \cite{bt} give different stationary problems. The rank estimate in Lemma~\ref{lem:drift} uses both length-two moves of DEP.
+
+For the distinction between Rezakhanlou's spatially averaged result for attractive misanthrope systems \cite{rez} and Landim's pointwise result \cite{lan}, see \cite[Remark 3.2]{sss}. For multilane exclusion, Amir, Bahadoran, Busani and Saada \cite[Theorem 3.1(ii)]{abbs} obtain weak local equilibrium from local Gibbs lane profiles. DEP rates depend on an intervening bit, and the cubic changes convexity. We prove the averaged assertion for general associated DEP laws by testing a coupled discrepancy balance against a displaced height. The resulting entropy identity is of Tartar's compensated compactness type, as in the stochastic setting of Fritz and T\'oth \cite{ft}. An estimate on the loss of discrepancies permits the use of a random test. A separate one-sided bound then removes the time average.
+
+\section{Heights and the current through the origin}\label{sec:wall}
+\leavevmode\phantomsection\label{def:marks}At each start $i$ use independent rate-one Poisson clocks of colors $b=0,1$, as in \cite[\S4.1]{sss}. A mark $M$ acts if the starting bit is $b$ and exchanges it with the first unlike bit among the next two, if present. The common-clock coupling will always use these colored marks. \leavevmode\phantomsection\label{def:silent}On any finite horizon $S$, disjoint blocks of four consecutive starts are silent with independent probabilities $e^{-8S}$. Almost surely such blocks occur arbitrarily far out in each available direction. They separate the evolution into finite computations for any fixed observation. \leavevmode\phantomsection\label{def:feller}The probability that a fixed finite observation needs initial bits outside a growing interval thus tends to zero, giving the Feller property by cylinder approximation.
+
+\leavevmode\phantomsection\label{def:height}We use $i,j$ for lattice indices. Cut $j$ lies between sites $j$ and $j+1$. We compare integer heights $h,h'$. Each $h$ has increments $h_j-h_{j-1}$ equal to the bits. A particle moving right lowers each crossed cut by one. A particle moving left raises it. These updates preserve the increment convention and commute with integer vertical translations.
+
+\begin{lemma}\label{lem:orders}
+Each mark preserves coordinatewise order of bits and, separately, pointwise order of integer heights.
+\end{lemma}
+\begin{proof}
+For color one, if the lower starting bit is zero, the only possible decrease above is at that site. If both start at one, any upper jump entails a lower jump, and the lower destination is occupied above or is the same destination. This gives bit order. For heights, a cut $j=i,i+1$ decreases precisely when
+\[
+ h_j-h_{i-1}=j-i+1,\qquad h_{i+2}-h_j<i+2-j .
+\]
+These conditions express full occupancy up to the cut and a vacancy beyond it within reach. For $h\le h'$ an integer gap can reverse only at contact where $h'_j$ decreases. At contact the lower first difference is at least the upper one and cannot exceed $j-i+1$. The lower second difference is at most the upper one. Both tests therefore pass below. Complementing bits and replacing $h_j$ by $j-h_j$ reverse the respective orders and interchange colors.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:comparison}Couple the ray to a full-line process $\zeta$ with identical initial positive bits and common positive clocks. Its height $G$ starts with $G_0(0)=0$ and evolves by the cut rule. To relate this to \cite[(35)--(38)]{block}, suppress starts $-1,0$ in a second line process, so its positive sites follow the ray dynamics. Its excess over the bulk in the first $i$ sites is $H_i-G_i+G_0$, and the difference of cumulative right currents through zero is $G_0$. Subtracting $G_0$ in (36) and reversing the two processes bounds the absolute height difference by the maximal absolute current plus a range constant. The following direct proof gives constant one.
+\begin{lemma}[Wall comparison]\label{lem:comparison}
+Almost surely for every finite $S$,
+\[
+ \sup_{s\le S,\ i\ge0}|H_i(s)-G_i(s)|\le D,
+ \qquad D=1+\sup_{0\le s\le S}|G_0(s)|.
+\]
+\end{lemma}
+\begin{proof}
+Fix the realized clocks. Initially $G_i=H_i$ for $i\ge0$. At cuts zero and one the bound holds throughout, since
+$G_1-H_1=G_0+\zeta_s(1)-\eta_s(1)$. Extra full-line marks affect no cut $i\ge2$. Common marks preserve both comparisons with $G\pm D$ by Lemma~\ref{lem:orders}. The middle cuts of a silent block stay fixed, so the induction up to any chosen cut involves only finitely many marks. Taking integer horizons gives the path construction simultaneously on all bounded intervals, on which the same deterministic argument applies for each $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:wall}]
+We use comparison and local contraction for scalar entropy solutions \cite{kr}, with propagation speed at most $\max_{[0,1]}|F'|=2$. The steps from $c$ to $0$ and from $c$ to $1$ are stationary entropy shocks by the chord condition in Example~\ref{ex:shock}. They bound \eqref{eq:pde} and agree on the left. Thus $u=c$ there. Testing the full-line weak equation with a smooth extension of a ray test and cancelling the constant left contribution gives the ray balance with no boundary current. The right trace need not be $c$, as the two steps show.
+
+\leavevmode\phantomsection\label{def:cutoff}To fix the additive height constant choose $A=2+2T$, $B>A+4T+2$. Set the bits through $-\lfloor AL\rfloor$ to zero and those from there, exclusively, through zero to independent fair bits independent of everything else. This full-line law is associated to the corresponding truncated profile by \eqref{eq:assoc}, a variance estimate and the unit site bound. The entropy solution for these data agrees with $u$ on the right through $T$ by propagation. On the left, bound the right data again by zero and one. Both bounding solutions have the same rarefaction from zero to $c$ at $-A$, with edges $-A-2t$ and $-A+t$, followed by the stationary shock at zero. These waves stay disjoint. The solutions agree throughout the negative ray and have mass $A/2$ on $[-B,0]$ by conservation, using the left state at zero.
+
+\leavevmode\phantomsection\label{def:retreat}Microscopically start a lower bound $m$ on particle positions at $-\lfloor AL\rfloor$. Only zero marks starting at $m-1,m-2$ can violate the bound. At either ring decrease $m$ by two even if nothing moves. The successive waits are independent exponentials of rate two by fresh Poisson increments. Thus the retreat up to $LT$ is twice a Poisson variable of mean $2LT$. With probability tending to one all sites through $-\lfloor BL\rfloor$ stay empty. On this event $G_0(s)$ equals the change since time zero in the number of particles on $(-\lfloor BL\rfloor,0]$, with a positive sign for mass gained.
+
+By \cite[Theorem 3.1]{sss}, continuous compactly supported empirical tests converge in probability uniformly through $T$. \leavevmode\phantomsection\label{def:strips}The same holds for interval indicators since endpoint strips of width $d$ have scaled mass at most $d+2/L$, uniformly in time. The constant left mass therefore gives
+\[
+ L^{-1}\sup_{s\le LT}|G_0(s)|\xrightarrow{\Prob}0 .
+\]
+The difference $G_{\lfloor Lx\rfloor}(Lt)-G_0(Lt)$ counts the positive full-line mass through the observation cut. Its scaled limit is $U(t,x)$ uniformly in time for each $x$. Apply Lemma~\ref{lem:comparison} and then a finite mesh in $x$, using the unit slope bound up to rounding. \leavevmode\phantomsection\label{def:moments}The error is bounded on each compact rectangle, giving convergence in mean and indeed in every finite $L^p$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:primitive}Extending $U$ by $cx$ on the left, we have
+\begin{equation}\label{eq:primitive}
+ U_x=u,\qquad U_t=-F(u)\quad\text{almost everywhere}.
+\end{equation}
+Indeed the spatial derivative of $U_t+F(u)$ vanishes distributionally by \eqref{eq:pde}, and the expression is zero on the left. Bounded weak derivatives give local Lipschitz continuity, with the representative fixed by time continuity.
+
+\section{How much mass is needed?}\label{sec:selection}
+\leavevmode\phantomsection\label{def:timebound}For $X>0$ choose $R$ so that both
+\[
+ \int_0^R\min(u_0,c)\,dy,\qquad \int_0^R\min(1-u_0,c)\,dy
+\]
+are at least $X/2$. We will show that it suffices to wait until
+\begin{equation}\label{eq:time}
+ t\ge \frac{16}{3}\left(\frac X2+\frac R4\right).
+\end{equation}
+The choice is possible in case 1 of Theorem~\ref{th:select}, since $\min(r,c)\ge r/2$ on $[0,1]$.
+
+\begin{proof}[Proof of Theorem~\ref{th:select}]
+\leavevmode\phantomsection\label{def:lax}For a lower bound use the solution $v$ with data $v_0=\min(u(0,\cdot),c)$. On its range $[0,c]$ the flux is convex. For $W_0(y)=\int_0^y v_0(z)\,dz$ put
+\[
+ K(\alpha)=\max_{0\le p\le c}\{\alpha p-F(p)\},\qquad
+ W(t,x)=\inf_{y\in\R}\{W_0(y)+tK((x-y)/t)\}.
+\]
+Then $W_x(t,\cdot)=v(t,\cdot)$ for each $t>0$.
+
+\leavevmode\phantomsection\label{def:cap}To justify the formula at the endpoint of zero curvature, first cap the data at $d<c$, $d>0$, including the left state, and restrict the maximum to $[0,d]$. Extend $F$ at both ends of this interval by the quadratic Taylor polynomials there. This gives a $C^2$, superlinear, uniformly convex flux. The Hopf--Lax formula applies to the capped Lipschitz primitive \cite[Theorems 2.1, 2.2 and 2.6]{hopf}. For a uniformly convex flux the Oleinik one-sided bound selects the Kruzhkov entropy solution. The spatial derivative identity extends from almost every time to every positive time by testing against a smooth compactly supported spatial function. The primitive is continuous locally uniformly in time by the variational formula and the solution is continuous in local $L^1$. The solution remains in $[0,d]$ by comparison and hence solves the original law there (entropy tests outside the range follow from conservation). For either the extended or restricted dual we may restrict the infimum to
+$[x-tF'(d),x+2t]$. Indeed, on the left of this interval test at $p=d$ and use the slope bound $d$ to move to the left endpoint without increasing cost. On the right test at $p=0$ and use monotonicity to move to the right endpoint. At the endpoints the tests attain the dual, and between them the two duals agree. The same restriction argument applies for the restricted dual at $d=c$. Thus one common compact interval $[x-t,x+2t]$ suffices. As $d\uparrow c$ the primitives converge locally uniformly and so do the restricted duals on bounded speeds by uniform continuity. The infima converge locally uniformly for each fixed $t>0$. Local contraction gives local $L^1$ convergence of their derivatives, proving the asserted formula.
+
+For $0\le x\le X$, a competitor $y\le0$ costs at least $cx$ by $p=c$, with equality for $y\le\min(0,x-t)$ since $F'(c)=1$. For $y\ge R$ use $p=0$ to obtain at least $X/2$. For $0\le y\le R$ take $p=1/4$ to obtain at least $-R/4+3t/16\ge X/2$ under \eqref{eq:time}. Hence $W=cx$ on $[0,X]$. Differentiating and comparing gives $u\ge c$ there. Since $F(1-r)=-F(r)$, the entropy inequalities under complementation give the same equation for $1-u$. Using the second capped mass gives $1-u\ge c$. This proves 1 implies 2, and 2 implies 3 immediately.
+
+For necessity apply local contraction against the stationary step from $c$ to zero. The initial left difference is zero, so
+\[
+ \int_0^X u(t,x)\,dx\le\int_0^{X+2t}u_0(y)\,dy .
+\]
+The same holds for holes. Vague convergence gives interval convergence by the unit density bound. Let $t$ and then $X$ tend to infinity to obtain 1. Finally compare with the constant right states $\delta,1-\delta$ of Example~\ref{ex:shock}. Their common region proves the cone assertion and the first example itself shows sharpness if $\delta<c$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:indicator}For example, with $\ind_E$ denoting the indicator of $E$, $u_0=c\ind_{(0,1)}$ gives a stationary step at $1$ after extension. Excluding only the two constant profiles would miss this obstruction.
+
+\section{Spatially averaged local equilibrium at a specified time}\label{sec:local}
+We prove Theorem~\ref{th:local} on the ray first. All generator calculations in the interior use microscopic rates. We first identify space-time limits of configurations sampled around typical sites. The point requiring care is that the first moment and mean current alone need not determine a mixture of product measures.
+
+\subsection{A discrepancy balance}
+\leavevmode\phantomsection\label{def:current}Write $j_i(\eta)$ for the signed rate of particle crossings of cut $i$, positive to the right. \leavevmode\phantomsection\label{def:sites}Write $\eta_i$ for the bit at $i$ with time suppressed. The signed rate $b_i$ of double moves starting at $i$ gives
+\[
+ b_i(\eta)=\eta_i\eta_{i+1}(1-\eta_{i+2})
+ -(1-\eta_i)(1-\eta_{i+1})\eta_{i+2},\qquad
+ j_i(\eta)=\eta_i-\eta_{i+1}+b_{i-1}(\eta)+b_i(\eta).
+\]
+\leavevmode\phantomsection\label{def:cutone}At cut one on the ray omit $b_0$. In the bulk $\nu_r(j_i)=F(r)$. The height drift is $-j_i$.
+
+\leavevmode\phantomsection\label{def:couple}For each rational $k\in[0,1]$ couple $\eta$ to a full-line copy $\xi$ started independently in $\nu_k$ using common positive colored marks. Denote the joint generator by $\mathcal A$. Write $z=\eta\vee\xi$ for the coordinatewise maximum in the common region and put
+\[
+ e_i=(\eta_i-\xi_i)^+=z_i-\xi_i,\qquad q_i=j_i(z)-j_i(\xi).
+\]
+Here $w^+=\max(w,0)$. \leavevmode\phantomsection\label{def:loss}For each bulk site,
+\begin{equation}\label{eq:loss}
+ \mathcal A e_i=q_{i-1}-q_i-d_i,\qquad
+ d_i=\sum_M\big[(Mz)_i-(M\eta\vee M\xi)_i\big]\ge0,
+\end{equation}
+where the sum is over the colored starts whose triples contain $i$. Indeed $M\eta\vee M\xi\le Mz$ by Lemma~\ref{lem:orders}. Subtract the deficit from the ordinary conservation identity applied to $z$ and then subtract the identity for $\xi$. All these functions are bounded and local.
+
+\subsection{Stationary coupled limits}
+\leavevmode\phantomsection\label{def:laws}On the open quadrant take a subsequential local weak limit of
+\begin{equation}\label{eq:law}
+ dt\,L^{-1}\sum_{i\ge1}\delta_{i/L}(dx)
+ \operatorname{Law}(\tau_i\eta_{Lt},\tau_i\xi_{Lt})
+ \ \longrightarrow\ dt\,dx\,\mu^k_{t,x}.
+\end{equation}
+Here $\delta_y$ denotes point mass at $y$. From any sequence, compactness of the two configuration spaces and local boundedness of the base measures allow this extraction diagonally over rational $k$ and compact rectangles. Disintegration gives the displayed probability kernels since the base converges to Lebesgue measure. The first marginal is common to all $k$ and the second is $\nu_k$ by \cite[Proposition 2.3]{sss}.
+
+\leavevmode\phantomsection\label{def:bounds}We use $\|\cdot\|_\infty$ for the supremum norm and $O(\cdot)$ for a bound up to a constant independent of the limiting parameter. For almost every $(t,x)$ the kernels are shift invariant and stationary for the full-line common-mark dynamics. Indeed reindexing by one against a smooth compactly supported weight changes the integral of any cylinder function by $O(1/L)$. Integrating the forward equation against the weight gives the same bound for the integral of its microscopic generator, since the accelerated generator is $L\mathcal A$. For large $L$ the support misses the boundary. \leavevmode\phantomsection\label{def:core}Use a countable basis of cylinder indicators and a countable dense family of test weights. To verify that annihilating the generator implies stationarity, start with a cylinder $g$ supported on an interval of length $m$. Iterating the full-line generator $n$ times gives the bound
+\[
+ \|\mathcal A^n g\|_\infty\le
+ \|g\|_\infty C^n\prod_{h=0}^{n-1}(m+4h+4)
+\]
+for an absolute constant $C$, since each iteration extends support by at most two sites at each end and only overlapping marks contribute. The remainder in the iterated Dynkin formula at time $s$ is bounded by this quantity times $s^n/n!$, which tends to zero for $4Cs<1$ by the ratio test. Every positive-order term integrates to zero. Cylinder density and iteration prove stationarity.
+
+Equation~\eqref{eq:loss} now gives $\mu^k_{t,x}(d_i)=0$ for all $i$. The configurations are almost surely ordered, with either orientation allowed. To see this, adjacent discrepancies of opposite signs have the pairs $10,01$ in some order. A color-one mark at the first site makes the pairs equal and strictly reduces the sum of their coordinatewise maxima on the triple, whereas $Mz$ preserves its sum. This would give positive loss at some site. If both signs occur there is a pair separated only by equal sites. A discrepancy moves one site to the right into an equal site by a mark of color opposite to that common next bit, leaving all sites further right unchanged. Any finite sequence bringing the signs adjacent has positive probability in unit time with all other interfering marks suppressed, including those after arrival. A positive probability of coexistence would give a positive-probability finite pattern of this kind by countability, contradicting stationarity.
+
+\leavevmode\phantomsection\label{def:mixture}By \cite[Proposition 2.4]{sss} the first marginal is $\int\nu_r\,\lambda_{t,x}(dr)$. Indeed the stationary shift-invariant laws form a compact convex set with the indicated product extreme points. Approximate by finite convex combinations and take a weak limit of their mixing laws on $[0,1]$. The spatial density $r$ exists almost surely by the product strong law and recovers the mixing variable, so the mixing law is common to all $k$. Given $r$, the second marginal is still $\nu_k$ for almost every $r$. Multiply a cylinder of $\xi$ by a bounded function of the shift-invariant density and average the cylinder's translates. Product ergodicity and bounded convergence factor the expectation. Order is determined by the sign of $r-k$ if nonzero. If the event $r=k$ has positive probability, the spatial mean of the absolute discrepancy is zero by order. Shift invariance conditional on this event then gives equality at every site. Consequently the conditional expectations of $e_i,q_i$ are respectively
+\begin{equation}\label{eq:pair}
+ E_k(r)=(r-k)^+,\qquad Q_k(r)=\ind_{\{r>k\}}(F(r)-F(k)).
+\end{equation}
+
+\leavevmode\phantomsection\label{def:means}Two identities will be used below, with $u=u(t,x)$ and $\lambda=\lambda_{t,x}$,
+\begin{equation}\label{eq:means}
+ \int r\,d\lambda=u,\qquad \int F(r)\,d\lambda=F(u).
+\end{equation}
+For the first, test the height increments against smooth weights, sum by parts and apply Theorem~\ref{th:wall}. \leavevmode\phantomsection\label{def:phi}For the second, integrate the drift of $H_i(Lt)/L$ against a smooth compactly supported weight $\phi_i=\phi(t,i/L)$, normalized in space by $1/L$. Integration by parts gives the limit of the weighted current as $\int U\phi_t\,dt\,dx=\int F(u)\phi\,dt\,dx$ by \eqref{eq:primitive}. Equation~\eqref{eq:law} gives the left sides since bits and currents are local.
+
+\subsection{Testing by a displaced height}
+\leavevmode\phantomsection\label{def:bracket}For compactly supported arrays evaluated at time $Lt$ write
+$\langle Y\rangle_L=\int L^{-1}\sum_i\E Y_i(t)\,dt$.
+Fix a compact rectangle $K_0$ in the open quadrant. The random integrated loss satisfies
+\begin{equation}\label{eq:second}
+ Z_L=\int\sum_{i:\,(t,i/L)\in K_0}d_i(Lt)\,dt,\qquad
+ \sup_{L\ \text{large}}\E Z_L^2<\infty .
+\end{equation}
+\leavevmode\phantomsection\label{def:cutofflocal}Indeed choose a nonnegative smooth compactly supported cutoff $\chi$ in the open quadrant equal to one on $K_0$, and abbreviate $\chi_i=\chi(t,i/L)$. Apply the pathwise Dynkin formula to $L^{-1}\sum_i\chi_i e_i$ on a time interval containing its support in the interior. The integral of $\sum_i\chi_i d_i$ dominates $Z_L$ and equals a martingale increment plus
+\[
+ \int L^{-1}\sum_i\{(\partial_t\chi_i)e_i+L(\chi_{i+1}-\chi_i)q_i\}\,dt .
+\]
+The latter is bounded deterministically. Martingale jumps are $O(1/L)$ and the total accelerated rate affecting the sum is $O(L^2)$ over a bounded time interval. The expected quadratic variation is thus bounded, proving \eqref{eq:second}.
+
+\leavevmode\phantomsection\label{def:displaced}Let $\phi$ be smooth and supported inside $K_0$. Take a smooth space-time mollification $V$ of $U$ on a neighborhood and a fixed integer $m\ge6$. Write $V_i=V(t,i/L)$. Set
+\[
+ B_i(t)=H_{i+m}(Lt)/L-V(t,i/L).
+\]
+Only starts in $[i-2,i]$ can change $e_i$. Only starts $i+m-1,i+m$ can change the height at cut $i+m$. These sets are disjoint. Thus the product rule for the accelerated generator has no common jump term. Integrating the forward equation for $\phi_i B_i e_i$, using \eqref{eq:loss} and summing by parts gives
+\begin{align}
+ 0={}&\big\langle (\partial_t\phi_i) B_i e_i
+ +\phi_i e_i(-j_{i+m}(\eta)-\partial_t V_i)\big\rangle_L \notag\\
+ &+\big\langle q_i L(\phi_{i+1}B_{i+1}-\phi_iB_i)
+          -\phi_i B_i Ld_i\big\rangle_L .\label{eq:prod}
+\end{align}
+\leavevmode\phantomsection\label{def:error}For fixed $m$, Theorem~\ref{th:wall} and boundedness give convergence to zero in $L^2$ of the supremum error between $B_i$ and $(U-V)(t,i/L)$ on the rectangle, including the displacement error $m/L$. Cauchy--Schwarz and \eqref{eq:second} bound the limsup of the absolute loss term by $C_\phi\|U-V\|_\infty$. A first moment estimate for $Z_L$ alone would not justify this multiplication. The term containing $\partial_t\phi_i$ and the part containing $L(\phi_{i+1}-\phi_i)B_{i+1}$ satisfy the same bound directly.
+
+In the remaining terms use
+\[
+ L(B_{i+1}-B_i)=\eta_{Lt}(i+m+1)-L(V_{i+1}-V_i).
+\]
+At fixed $V,m$ pass to \eqref{eq:law}, since the remaining fields are local and smooth differences converge uniformly. Then remove the mollification. The functions converge uniformly and their derivatives converge locally in $L^1$, sufficient against bounded limiting means. By \eqref{eq:primitive} and arbitrariness of $\phi$ we obtain
+\[
+ \mu^k_{t,x}\big[q_0(\eta_{m+1}-u)-e_0(j_m(\eta)-F(u))\big]=0
+\]
+almost everywhere, simultaneously for the countably many $m,k$. \leavevmode\phantomsection\label{def:average}Average over $m=6,\ldots,N$ and then let $N\to\infty$. Given $r$ the first configuration has product law, so spatial means of bits and currents converge almost surely to $r$ and $F(r)$. Bounded convergence and \eqref{eq:pair} yield
+\begin{equation}\label{eq:comm}
+ \int\big[(r-u)Q_k(r)-(F(r)-F(u))E_k(r)\big]\,d\lambda=0 .
+\end{equation}
+Continuity in $k$, also at $k=r$, extends this to every $k$. Independence between the two configurations is unnecessary.
+
+\leavevmode\phantomsection\label{def:det}Multiply the $k=0$ identity by $F'(0)$ and add the integral of \eqref{eq:comm} against $F''(k)\,dk$ on $[0,1]$. All integrands are bounded. Since $F(0)=0$ the resulting entropy is $F(r)$. Its flux is $Q(r)=\int_0^r F'(p)^2\,dp$, as differentiation gives $F'(r)(F'(0)+\int_0^r F''(k)\,dk)$ with vanishing endpoint term. Subtract the constants $Q(u),F(u)$ using \eqref{eq:means} to obtain
+\[
+ \int\left[(r-u)(Q(r)-Q(u))-(F(r)-F(u))^2\right]d\lambda=0 .
+\]
+For distinct endpoints the bracket is the squared interval length times the variance of $F'$ under uniform measure on that interval. \leavevmode\phantomsection\label{def:variance}In fact, writing $\ell=|r-u|$ and $a=(r+u)/2-c$, integration of $F'(p)=1-12(p-c)^2$ gives $48a^2\ell^4+4\ell^6/5>0$. Thus $\lambda_{t,x}=\delta_{u(t,x)}$ almost everywhere.
+
+\subsection{Removing the time average}
+\leavevmode\phantomsection\label{def:slice}For a closed bounded interval $J$ inside the positive ray define
+\[
+ D_L^k(s,J)=L^{-1}\sum_{i/L\in J}\E|\eta_{Ls}(i)-\xi_{Ls}(i)|.
+\]
+Its integral on each compact positive time interval converges to the integral there of $\int_J |u(s,x)-k|\,dx$. Indeed every subsequence has a further limit as above, order identifies the absolute discrepancy, and rectangle boundaries have zero limiting base measure. Adding \eqref{eq:loss} to the reverse comparison and telescoping over $J$ leaves bounded endpoint currents and nonpositive losses. Hence for $v\ge s$ and large $L$,
+\[
+ D_L^k(v,J)\le D_L^k(s,J)+C(v-s).
+\]
+\leavevmode\phantomsection\label{def:earlier}For $0<h<t$ average $s$ over $[t-h,t-h/2]$ with $v=t_L$ eventually later. Send $L\to\infty$ and then $h\downarrow0$. Time continuity in local $L^1$ gives
+\begin{equation}\label{eq:D}
+ \limsup_L D_L^k(t_L,J)\le\int_J|u(t,x)-k|\,dx .
+\end{equation}
+
+\leavevmode\phantomsection\label{def:support}If $g$ depends on a finite set $S_g$, the expected absolute difference of the two normalized sums on $J$ is bounded by
+$2\|g\|_\infty |S_g|D_L^k(t_L,J)+O_g(L^{-1})$ by shifting endpoints for each site in the support. The equilibrium sum converges in mean to $|J|\nu_k(g)$ by a variance bound of order $1/L$ from disjoint supports. Coupling product bits by common uniforms makes $r\mapsto\nu_r(g)$ Lipschitz with constant $2\|g\|_\infty |S_g|$. Approximate $u(t,\cdot)$ in $L^1(I)$ by rational-valued interval step functions, and apply \eqref{eq:D} separately on the finitely many pieces. Shared endpoints cost $O(1/L)$ per piece. An omitted strip at zero costs at most a constant times its length in the limit. This proves \eqref{eq:local}, including for the bulk current function $j_0$. Its limiting average vanishes wherever the profile equals $c$.
+
+\subsection{Full-line consequence}
+\leavevmode\phantomsection\label{def:chain}For full-line data and a bounded interval $I$, choose $T>t$ and impose an auxiliary closed wall at $-DL$ for a sufficiently large positive integer $D$. After translation, association of the retained bits follows by approximation at the cutoff using capacity one. The two entropy solutions coincide on $I$ up to $T$ if the distance to $-D$ exceeds $2T$.
+
+\leavevmode\phantomsection\label{def:backward}For the microscopic comparison use the same retained clocks. A difference at an observed site requires a backward sequence of marks with successively intersecting triples reaching a start at or left of the wall. For one terminal site there are at most $6\cdot10^{n-1}$ colored lists of length $n$, since the first triple has three possible starts and each following one has at most five. For each list the expected number of ordered realizations is $(LT)^n/n!$ by Poisson factorial moments, including repeated clocks. Each step extends reach by at most two sites. Take $n=\lceil30(1+T)L\rceil$ and $D$ large enough that even the sites used by $g$ are more than $2n+2$ lattice units from the wall for large $L$. A sequence reaching the wall has a prefix of length $n$. The union bound over $O(L)$ terminal sites tends to zero since $10\mathrm e LT/n$ is bounded strictly below one. Translating back from $I+D$ gives precisely the sum over all integer starts in $A_L^{\Z}$. Boundedness transfers convergence in mean and completes the proof of Theorem~\ref{th:local}.
+
+\section{Stationary laws and the fluctuation conjecture}\label{sec:station}
+\leavevmode\phantomsection\label{def:quote}Let $\nu$ be a stationary probability on the ray with $\nu(\mathbf 0)=\nu(\mathbf 1)=0$, where $\mathbf 0$ and $\mathbf 1$ are the constant configurations. For $\eta\sim\nu$, a test $f$ on $\R_+=(0,\infty)$ and mesh $0<\varepsilon<1$, put
+\begin{equation}\label{eq:field}
+ \mathcal Y_\varepsilon(f)=
+ \varepsilon^{1/4}|\log\varepsilon|^{-1/8}
+ \sum_{x\in\N^*} f(\varepsilon x)
+ \left(\eta(x)-\frac12\right).
+\end{equation}
+\leavevmode\phantomsection\label{def:limit}Saada, Sau and Shapira \cite[Conjecture 1.2, p.~5]{sss} predict $\mathcal Y_\varepsilon(f)\Longrightarrow\mathcal Y_\infty(f)$ as $\varepsilon\downarrow0$ for every such law, with a nontrivial Gaussian field $\mathcal Y_\infty$. Smooth tests of compact support suffice to test this claim.
+
+\begin{proposition}\label{prop:counter}\leavevmode\phantomsection\label{def:one}
+There is an extremal stationary probability $\pi_1$ with exactly one particle. It satisfies both exclusions in the conjecture. For every nonnegative smooth compactly supported test on the open ray of positive integral, the random variable in \eqref{eq:field} tends uniformly over this sector to $-\infty$.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:weights}The particle at $j$ moves to $j+1$, to $j-1$ if $j\ge2$, and to $j-2$ if $j\ge3$, each at rate one. The last jump is the move $001\to100$. Put
+\[
+ q=\sqrt2-1,\qquad p_1=1+q,\qquad p_j=q^{j-2}\quad(j\ge2).
+\]
+Normalize these positive weights by $1+q+(1-q)^{-1}$. Across cut one the outward weight is $p_1$, and the inward weight is $p_2+p_3$. Across cut $j\ge2$ the balance is $p_j=2p_{j+1}+p_{j+2}$ since $2q+q^2=1$. The factor two counts the two jumps from $j+1$ across this cut. Only one is available from site two across cut one. Differencing successive cut balances, starting with zero flux to the left of site one, gives every site balance. The rates are bounded, so this probability is stationary. Nearest moves give irreducibility and hence uniqueness on the sector. Any stationary decomposition must remain in this sector, proving extremality.
+
+\leavevmode\phantomsection\label{def:small}The uncentered sum is at most $\|f\|_\infty$, whereas the centering subtracts
+$(\int f+o(1))/(2\varepsilon)$ by Riemann summation. Thus the leading term after scaling is
+$-\frac12(\int f)\varepsilon^{-3/4}|\log\varepsilon|^{-1/8}$, which diverges to $-\infty$. Neither constant configuration has positive probability.
+\end{proof}
+
+This refutes the quantifier over all stationary measures satisfying the two exclusions on constant configurations, even if restricted to extremal ones. A single smooth test suffices to contradict convergence in law to a finite marginal. Even the equal mixture of $\pi_1$ and its particle--hole complement has mean $c$ at every site and fails tightness, since the field changes sign under complementation. The argument leaves open the scale and the limiting field on the sector with infinitely many particles and holes.
+
+\subsection{A bound uniform in particle number}
+\leavevmode\phantomsection\label{def:finite}A confinement estimate will allow us to take time to infinity first. Write $\mathcal L$ for the ray generator and $P(s)$ for the value of the following function at time $s$. For $n\ge1$ particles at ranked sites $1\le x_1<\cdots<x_n$ let
+\[
+ w_i=64^{-(i-1)}2^{x_i},\qquad P=\sum_{i=1}^n w_i.
+\]
+\begin{lemma}\label{lem:drift}
+For every finite particle number,
+\begin{equation}\label{eq:drift}
+ \mathcal LP\le10-P/10,\qquad
+ \E P(s)\le100+e^{-s/10}\E P(0).
+\end{equation}
+\leavevmode\phantomsection\label{def:sector}Each such sector has a unique stationary probability $\pi_n$, extremal on the ray. The complemented statements hold for holes.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:group}Start a group at the first particle and at every gap $x_i-x_{i-1}\ge3$. Within a group the ratio of consecutive weights is at most $1/16$. A nearest jump moves one rank by one. A $110$ move shifts two ranks one place right, and a $001$ move shifts one rank two places left. Each rank has at most two right shifts of rate one, one from its own start (nearest or triple, mutually exclusive) and one from a pair starting just before it. Thus its contribution to the drift is at most $2w_i$.
+
+At a group head $x_i\ge3$ the two sites behind are vacant. Both left shifts are available and there is at most one right shift. The contribution is at most
+$[1+(1/2-1)+(1/4-1)]w_i=-w_i/4$.
+The rest of the group costs at most $2w_i/15$, while its total weight including the head is at most $16w_i/15$. Since $1/4-2/15>16/150$, this group contributes at most minus a tenth of its weight. Only the first head can be at one or two. In this case the group's weight is at most $4\cdot16/15$, and $(2+1/10)4\cdot16/15<10$. This proves the drift estimate.
+
+\leavevmode\phantomsection\label{def:poisson}For fixed $n$ the total effective rate is at most $4n$ and each jump at most doubles $P$. On $[0,s]$ the supremum from a fixed state is bounded by $P(0)2^{N_s}$ under domination by a rate-$4n$ Poisson count $N_s$. This has finite mean $P(0)e^{4ns}$ and also dominates the drift in absolute value up to a factor $4n$. Applying Dynkin's formula, first stopped at finite sublevels and then by dominated convergence, gives the expectation estimate by integration. Average over initial states. Sublevels are finite for fixed $n$, so time averages from a fixed start are tight. Subsequence limits are invariant by the time translation identity for Cesàro averages on the countable discrete sector. Irreducibility by nearest moves gives positive recurrence and uniqueness. The same support argument as for $\pi_1$ proves extremality. Complementation interchanges the moves.
+\end{proof}
+
+For each fixed $n$ the proof of Proposition~\ref{prop:counter} applies with $n\|f\|_\infty$ in place of $\|f\|_\infty$. Finitely many holes give divergence with the opposite sign.
+
+\section{Uniform restart and the time-first limit}\label{sec:late}
+\leavevmode\phantomsection\label{def:restart}Fix $X>0$. For a configuration with infinitely many bits of each color, put $n_L=\lceil2XL\rceil$ and let $M_L$ be the shortest initial prefix length containing at least $n_L$ of each color.
+\begin{theorem}[Uniform restart]\label{th:late}
+Uniformly over such deterministic starts, each with its own $M_L$,
+\begin{equation}\label{eq:late}
+ \lim_{L\to\infty}\ \sup_{s\ge20M_L+25XL}
+ \E\big|A_L(s,[0,X],g)-X\nu_c(g)\big|=0 .
+\end{equation}
+For any fixed initial law supported on this sector,
+\begin{equation}\label{eq:timefirst}
+ \lim_{L\to\infty}\limsup_{s\to\infty}
+ \E\big|A_L(s,[0,X],g)-X\nu_c(g)\big|=0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+First consider all configurations with at least $n_L$ of each color in the first $\lfloor16XL\rfloor$ sites. At microscopic time $25XL$ the expected error in \eqref{eq:late} tends to zero uniformly over them. Otherwise along a violating sequence take a locally uniformly convergent subsequence of the linearly interpolated initial scaled heights, using their common value at zero and slopes in $[0,1]$. The limit is the integral of a measurable profile with values in $[0,1]$. Convergence on intervals implies association by step approximation. Each color has mass at least $2X$ on $[0,16X]$, so both capped masses there are at least $X$. Equation~\eqref{eq:time} gives flattening by time $(16/3)(X/2+16X/4)=24X$. Theorem~\ref{th:local} at $25X$ contradicts the violation. The theorems apply along a subsequence of scales by filling any missing scales with the cell laws following \eqref{eq:assoc}.
+
+\leavevmode\phantomsection\label{def:confine}Let $v$ denote the microscopic time at which we restart. Retain only the first $n_L$ particles, replacing the others by holes. By Lemma~\ref{lem:orders} this system stays below the true one. Initially $P\le(64/63)2^{M_L}$. For deterministic $v\ge20M_L$, \eqref{eq:drift} gives $\E P(v)\le102$ since $2^{M_L}e^{-2M_L}\le1$. If the last retained particle in rank order lies beyond $\lfloor16XL\rfloor$ at time $v$, its weight exceeds
+\[
+ 2^{16XL-6(n_L-1)}\ge2^{4XL}.
+\]
+Markov's inequality and the complemented comparison for holes give probability at most $204\cdot2^{-4XL}$ of failing the preceding prefix condition. This comparison uses the ranks of the smaller system, without tracking labels in the original process. Apply the Markov property at $v=s-25XL$. On failure the error is bounded by $2X\|g\|_\infty$. This proves the uniform assertion, with the time supremum outside expectation. For a random start, condition on the initial configuration. At fixed $L$ the chance that the threshold exceeds $s$ tends to zero since $M_L$ is almost surely finite. The uniform bound then gives \eqref{eq:timefirst}.
+\end{proof}
+
+\begin{corollary}\label{cor:infinite}\leavevmode\phantomsection\label{def:station}
+There exist stationary ray laws with infinitely many particles and holes almost surely. Under any such law the normalized prefix statistics $A_L(0,[0,X],g)$ converge in mean to $X\nu_c(g)$.
+\end{corollary}
+\begin{proof}
+Start from alternating bits and take a weak limit along a subsequence of time-averaged laws. Compactness in the product topology and the Feller property give stationarity. For $X=1$ the event of at least $2L$ bits of each color in the first $16L$ sites is both closed and open. Its probability bound from the proof above passes to time averages and to the limit for each $L$. The failure bounds are summable, so almost surely both colors occur infinitely often. Apply \eqref{eq:timefirst} under stationarity.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:fair}For any fixed cut $i$, the signed number of crossings up to $s$ is $H_i(0)-H_i(s)$, bounded in absolute value by $i$. Stationarity implies zero expected instantaneous current there. Fair product on the ray is itself nonstationary. For $g=\eta_1\eta_2$ the nearest exchange at one preserves $g$, the triple $110$ at one destroys it, and $001$ cannot create it. Marks at two contribute zero in expectation under fair independent bits, since they change the second bit symmetrically and independently of the first. Thus the mean generator is $-1/8$. By the Feller property a weak long-time limit from one fixed law would be invariant. This rules out interpreting the averaged conclusion as convergence to fair product on every fixed prefix.
+
+\section{Numerical illustrations}\label{sec:sim}
+\leavevmode\phantomsection\label{def:paths}We use 40 independent paths per case, with initial density $1/4$ at $L=80,160,320,640$. At $L=640$ we also use the profiles of Figures~\ref{fig:01} and~\ref{fig:02} and the alternating start $0101\ldots$. Initial bits are independent except for the prescribed alternating pattern. The plotted coordinates are $x=i/L$ and $t=s/L$. We record $2L+4$ bits at times $t=0,1/40,\ldots,3/2$. For a single copy, a rate-one clock at each start suffices since only the color of the starting bit acts. For each time step draw a Poisson count of mean $12L^2/40$ and choose that many successive starts uniformly among the first $12L$ sites.
+
+\leavevmode\phantomsection\label{def:known}Initially those $12L$ sites form the known prefix. When a triple protrudes beyond it, remove the start and all subsequent sites from the known prefix. Starts already outside have no effect. This preserves agreement with every continuation since no mark can read or change sites to its left. The program stops if any requested site is lost. There were zero failures in 280 attempts and no retries. \leavevmode\phantomsection\label{def:seed}The path seed is $12262026+10L+k$, where the code assigns $k=0,2,3,4$ to quarter density, two shocks, alternating bits and the finite island, respectively. The smallest known prefix at $L=640$ had 4633 sites, exceeding the required 1284.
+
+\leavevmode\phantomsection\label{def:interact}The two-shock profile equals $1/4$ to $x=4/5$ and $1/8$ thereafter. Its interior shock has speed $-3/16$ by the secant formula. It meets the wall shock at $t_*=(4/5)/(3/4+3/16)=64/75$, $x=16/25$, and the outgoing shock has speed $7/16$. Each jump lies in the convex range and is decreasing. The piecewise solutions join weakly at the meeting point since the flux and density are bounded and the point has zero boundary length.
+
+\newcommand{\panel}[2]{\begin{minipage}[t]{.48\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/#1.pdf}
+\captionof{figure}{#2}\label{fig:#1}\end{minipage}}
+\clearpage
+In Figures~\ref{fig:01}--\ref{fig:04} the top row compares profiles with different supplies. The bottom row compares local statistics at sites sampled from a macroscopic interval. The shock from density $1/4$ is at $x=3/4$ when $t=1$, so both sampling intervals in Figure~\ref{fig:03} stay clear of it.
+\par\medskip
+\noindent\panel{01}{Theorem~\ref{th:wall}, two shocks. Mean densities over 40 paths at $L=640$ in blocks of 16 sites on $(0,2]$ at Euler times $0\le t\le1.5$. Dashed lines show the proved shock trajectories from the $1/4,1/8$ data.}\hfill
+\panel{02}{Theorem~\ref{th:select}, finite supply. The dashed step $c\ind_{(0,1)}$ is stationary in the entropy solution. Points show mean densities in bins of width $0.05$ over 40 paths at $L=640$. This illustrates the necessity of infinite particle mass.}
+\par\vfill
+The two-shock profile supplies infinite mass of each color. The region of density $c$ behind the moving front eventually covers every bounded interval. The island in Figure~\ref{fig:02} supplies only half a unit of particle mass. An alternating start and a fair product start both have density $c$, yet only the latter has a positive initial frequency of $11$.
+\par\vfill
+\noindent\panel{03}{Theorem~\ref{th:local}, word frequencies. At Euler time $t=1$ from density $1/4$, bars average over 40 paths at $L=640$ and starts $i/L\in(0,1/2]$ or $(1,2]$. Ticks show the proved limiting probabilities behind and ahead of the shock.}\hfill
+\panel{04}{Theorem~\ref{th:local}, alternating bits. The mean frequency of $11$ over starts $1$ through $L$ and 40 paths at $L=640$ begins at zero. The dashed line gives the proved limit at each positive time. The shaded band marks the empirical 10th and 90th percentiles.}
+\clearpage
+\leavevmode\phantomsection\label{def:signed}For the current in Figure~\ref{fig:05}, the fraction of $(0,1)$ still at density $1/4$ is $(1-3t/4)^+$. The integral of the flux is therefore $-(3/16)(1-3t/4)^+$. In Figures~\ref{fig:06} and~\ref{fig:07}, each dot represents one path and the line joins sample means. The theorems give convergence without a rate.
+
+\medskip\noindent\panel{05}{Theorem~\ref{th:local}, signed current. From density $1/4$, the solid curve averages rates over cuts $2$ through $L$ and 40 paths at $L=640$. The proved limit (dashes) equals $-3/64$ at $t=1$ and vanishes from $t=4/3$ onward.}\hfill
+\panel{06}{Theorem~\ref{th:wall}, uniformity in space. At $t=1$ from density $1/4$, each dot gives the largest error in $H_i(L)/L$ relative to Example~\ref{ex:shock} for $1\le i\le2L$. The limit is zero. The theorem gives no rate.}
+\par\vfill
+A prefix mass tests the density alone. The total variation distance in Figure~\ref{fig:07} tests all eight words at once. At $L=640$ the mean mass error is $0.0298$ and the mean total variation distance is $0.0449$. Figure~\ref{fig:08} concerns a different estimate, the confinement of a finite subsystem used for the restart.
+\par\vfill
+\noindent\panel{07}{Theorem~\ref{th:local}, conditional word law. Total variation from the fair three-bit law at $t=1$ for starts $1$ through $L/2$ on the paths of Figure~\ref{fig:06}. Convergence to zero follows from the theorem. The finite-scale values are observations.}\hfill
+\panel{08}{Lemma~\ref{lem:drift}, drift bound. Bars give exact finite maxima over nonempty subsets of sites $1$ through $12$ with empty tail, grouped by particle count. The dashed bound is proved for all finite configurations.}
+\clearpage
+\leavevmode\phantomsection\label{def:examples}Figure~\ref{fig:09} evaluates the sufficient waiting time in \eqref{eq:late} at $X=1$. For alternating bits the first $4L$ sites supply $2L$ of each color. For particles at the positive squares the $2L$-th particle is at $4L^2$, by which point there are at least $2L$ holes. Thus $M_L$ equals $4L$ and $4L^2$, respectively.
+
+\leavevmode\phantomsection\label{def:simtest}For Figure~\ref{fig:10} we use seed 77721 to draw $100\,000$ independent positions from $\pi_1$ using the first weight and the conditional geometric tail. We take $L=1/\varepsilon$ and use
+\[
+ f(x)=\exp\!\left(1-\frac{1}{16(x-1/4)(3/4-x)}\right)
+ \quad(1/4<x<3/4),
+\]
+extended by zero. Its maximum is one. The same positions are used at every mesh.
+
+\medskip\noindent\panel{09}{Theorem~\ref{th:late}, uniform restart. At $X=1$ the proved sufficient waiting time divided by $L$ is $105$ for alternating bits and $80L+25$ for particles at squares. Optimality is unknown.}\hfill
+\panel{10}{Proposition~\ref{prop:counter}. The band shows the proved bounds for $\mathcal Y_{1/L}(f)$ from $0\le f\le1$. Points are sample means under $\pi_1$. This one-particle law refutes the written quantifier. Fluctuations with infinitely many particles and holes remain open.}
+
+\par
+
+\section{Open problems}\label{sec:open}
+On the sector with infinitely many particles and holes, is there a unique stationary probability? Does the environment viewed far from the wall under each such law converge to fair product without spatial averaging?
+
+For product initial data whose cell densities converge locally in $L^1$, does the local law at an individual positive continuity point of the entropy solution converge to the corresponding product law? What is the limiting law at a fixed distance from the wall?
+
+What is the order of the variance of the particle count in the first $L$ sites under an infinite-particle, infinite-hole stationary law? For every extremal stationary probability supported on this sector, do the variables $\mathcal Y_\varepsilon(f)$ of \eqref{eq:field} converge jointly for every finite family of smooth compactly supported tests on $(0,\infty)$ to a nonzero centered Gaussian field?
+
+\section{Code and data availability}
+The accompanying files contain the simulation and plotting programs in \texttt{code/}, the packed observations and sampled positions in \texttt{data/}, and the plots in \texttt{figures/}. From their parent directory run \texttt{python3 code/remake.py} with a C++17 compiler, NumPy and Matplotlib. The option \texttt{--plot} redraws the figures from the stored data. The C++ standard library can affect the random variates generated from a given seed.
+
+\clearpage
+
+\par\sloppy The source of this paper, the programs and the data are at \url{https://github.com/yspennstate/half-line-directed-exclusion}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\fussy
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{abbs} G. Amir, C. Bahadoran, O. Busani and E. Saada. Hydrodynamics and relaxation limit for multilane exclusion process and related hyperbolic systems. \arx{2501.19355v2}.
+\bibitem{block} C. Bahadoran. Blockage hydrodynamics of one-dimensional driven conservative systems. \emph{Ann. Probab.} 32 (2004), 805--854. \doi{10.1214/aop/1079021465}.
+\bibitem{reservoir} C. Bahadoran. Hydrodynamics and hydrostatics for a class of asymmetric particle systems with open boundaries. \arx{math/0612094}.
+\bibitem{construct} C. Bahadoran, H. Guiol, K. Ravishankar and E. Saada. A constructive approach to Euler hydrodynamics for attractive processes. Application to $k$-step exclusion. \emph{Stochastic Process. Appl.} 99 (2002), 1--30. \doi{10.1016/S0304-4149(01)00158-2}.
+\bibitem{bgrs} C. Bahadoran, H. Guiol, K. Ravishankar and E. Saada. Euler hydrodynamics of one-dimensional attractive particle systems. \emph{Ann. Probab.} 34 (2006), 1339--1369. \arx{math/0609605}.
+\bibitem{bf} G. T. Barkema, P. L. Ferrari, J. L. Lebowitz and H. Spohn. KPZ universality class and the anchored Toom interface. \arx{1405.7837}.
+\bibitem{bs} V. Belitsky and G. M. Sch\"utz. Self-duality and shock dynamics in the $n$-component priority ASEP. \arx{1606.04587}.
+\bibitem{bt} A. Bufetov and Y. Tian. Stationary measures and boundary correlations for multispecies half-line ASEP. \arx{2610.34530}.
+\bibitem{bfk} R. B\"urger, H. Frid and K. H. Karlsen. On the well-posedness of entropy solutions to conservation laws with a zero-flux boundary condition. \emph{J. Math. Anal. Appl.} 326 (2007), 108--120. \doi{10.1016/j.jmaa.2006.02.072}.
+\bibitem{hopf} C. Caginalp. Minimization solutions to conservation laws with non-smooth and non-strictly convex flux. \arx{1708.02339}.
+\bibitem{toom} N. Crawford, W. De Roeck and G. Kozma. The Toom interface via coupling. \arx{1501.04746v3}.
+\bibitem{dc} H. Da Cunha and L. Xu. Coupling hydrodynamics of several facilitated exclusion processes with closed boundaries. \arx{2502.00738}.
+\bibitem{ft} J. Fritz and B. T\'oth. Derivation of the Leroux system as the hydrodynamic limit of a two-component lattice gas. \arx{math/0304481}.
+\bibitem{kr} S. N. Kruzhkov. First order quasilinear equations in several independent variables. \emph{Math. USSR-Sb.} 10 (1970), 217--243. \doi{10.1070/SM1970v010n02ABEH002156}.
+\bibitem{labbe} C. Labb\'e. On the scaling limits of weakly asymmetric bridges. \arx{1609.05617}.
+\bibitem{ll} C. Labb\'e and H. Lacoin. Cutoff phenomenon for the asymmetric simple exclusion process and the biased card shuffling. \arx{1610.07383}.
+\bibitem{lan} C. Landim. Conservation of local equilibrium for attractive particle systems on $\Z^d$. \emph{Ann. Probab.} 21 (1993), 1782--1808. \doi{10.1214/aop/1176989000}.
+\bibitem{rez} F. Rezakhanlou. Hydrodynamic limit for attractive particle systems on $\Z^d$. \emph{Comm. Math. Phys.} 140 (1991), 417--448. \doi{10.1007/BF02099130}.
+\bibitem{sss} E. Saada, F. Sau and A. Shapira. Hydrodynamic limit of the directed exclusion process. \arx{2604.08154v3}, 12 November 2026.
+\bibitem{sw} A. Shapira and K. J. Wiese. Anchored advected interfaces, Oslo model, and roughness at depinning. \arx{2302.13749}.
+\bibitem{xu} L. Xu. Hydrodynamics for one-dimensional ASEP in contact with a class of reservoirs. \arx{2203.15091}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex (model gpt-6.3-astra) contributed the mathematical arguments, the exposition, the reference checks, the simulations and the finite calculations. The calculations tested local updates, discrepancy balances, stationary weights and drift inequalities on finite sets of configurations. They do not verify the infinite-volume arguments or limits. The proofs have no formal certification. Claude Sonnet 5.6 (Anthropic) wrote the task descriptions for the Codex sessions and ran the format checks on the compiled manuscript, including the table of notation.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+DEP, closed wall & Directed exclusion with only the four unit-rate replacements supported on positive sites. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$\N^*,\Z,\R$ & Positive integers, all integers and the real line. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$\eta,\eta_s(i)$ & $0$ denotes a hole and $1$ a particle at site $i$ at microscopic time $s$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$i,j$ & Lattice indices. Cut $i$ is immediately right of site $i$. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:height]{p.~\pageref*{def:height}}}\\[5pt]
+$r,c,\nu_r,\nu_c$ & Density, critical density $1/2$ and Bernoulli products at densities $r$ and $c$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:flux]{p.~\pageref*{def:flux}}}\\[5pt]
+$F,F',F''$ & Euler flux, its characteristic speed and second derivative. Rightward current is positive. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:flux]{p.~\pageref*{def:flux}}}\\[5pt]
+$L,\eta_0,u_0,f$ & Integer scale, initial bits, associated measurable profile and continuous test of compact support. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:assoc]{p.~\pageref*{def:assoc}}}\\[5pt]
+$\Prob,\E,\xrightarrow{\Prob}$ & Probability, expectation and convergence in probability under the laws at the indicated scale. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:prob]{p.~\pageref*{def:prob}}}\\[5pt]
+$u,t,x$ & Entropy solution with the prescribed data, Euler time and position. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:solution]{p.~\pageref*{def:solution}}}\\[5pt]
+Entropy convention & Kruzhkov solution, continuous in local $L^1$ in time, spatial equalities almost everywhere. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:solution]{p.~\pageref*{def:solution}}}\\[5pt]
+$H_i,H_0,U,y$ & Prefix count, zero reference height, integral of $u$ from zero and integration variable. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:integrals]{p.~\pageref*{def:integrals}}}\\[5pt]
+$X,T,Lt,\lfloor Lx\rfloor$ & Observation length, Euler horizon, physical time and cut rounded down. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:euler]{p.~\pageref*{def:euler}}}\\[5pt]
+$a(r)$ & Speed of the shock from one half to the distinct constant state $r$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:shock]{p.~\pageref*{def:shock}}}\\[5pt]
+$I=[a,b]$ & Macroscopic observation interval on the ray. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:windows]{p.~\pageref*{def:windows}}}\\[5pt]
+$g,\tau_i,A_L(s,I,g)$ & Cylinder function, view from site $i$ with zero filling, and sum of observations divided by $L$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:windows]{p.~\pageref*{def:windows}}}\\[5pt]
+$|I|,\nu_r(g)$ & Interval length and expectation of the observable under the product law. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:expect]{p.~\pageref*{def:expect}}}\\[5pt]
+$A_L^{\Z}(s,I,g)$ & Full-line spatial sum over all integer starts in the scaled interval, divided by $L$, without filling. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:line]{p.~\pageref*{def:line}}}\\[5pt]
+$t_L,L^1$ & Deterministic Euler times tending to $t>0$ and convergence in mean absolute error. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:local]{p.~\pageref*{def:local}}}\\[5pt]
+Association & Convergence in probability of the initial empirical measures against continuous tests of compact support. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:assoc]{p.~\pageref*{def:assoc}}}\\[5pt]
+Two-supply criterion & Infinite integrals of both initial densities characterize eventual local equality to one half. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:supply]{p.~\pageref*{def:supply}}}\\[5pt]
+Vague convergence & Convergence against continuous tests of compact support. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:supply]{p.~\pageref*{def:supply}}}\\[5pt]
+$\delta$ & Common lower bound on particle and hole density. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\[5pt]
+Uniform site & Conditional word law obtained by choosing a start uniformly among sites of the interval. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:word]{p.~\pageref*{def:word}}}\\[5pt]
+ASEP & Asymmetric simple exclusion process. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:asep]{p.~\pageref*{def:asep}}}\\[5pt]
+$b,M$ & Clock color and corresponding common update. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:marks]{p.~\pageref*{def:marks}}}\\[5pt]
+Common clocks & Coupled copies use the same marked starts and consult their own starting bits. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:marks]{p.~\pageref*{def:marks}}}\\[5pt]
+$S$, silent block & Finite microscopic horizon and four consecutive clock starts without marks of either color throughout that horizon. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:silent]{p.~\pageref*{def:silent}}}\\[5pt]
+Feller property & Continuity of expectations of continuous observables in the initial configuration. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:feller]{p.~\pageref*{def:feller}}}\\[5pt]
+$h,h',h_j$ & Integer heights with occupation increments and height at cut $j$. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:height]{p.~\pageref*{def:height}}}\\[5pt]
+Height order & Pointwise order of integer cut heights, allowing vertical translations. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[lem:orders]{p.~\pageref*{lem:orders}}}\\[5pt]
+$\zeta,G,G_i,G_0$ & Auxiliary line process and its cut heights, initially pinned at cut zero. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:comparison]{p.~\pageref*{def:comparison}}}\\[5pt]
+$D$ & Wall comparison allowance, one plus the maximal absolute current through cut zero. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[lem:comparison]{p.~\pageref*{lem:comparison}}}\\[5pt]
+$A,B$ & Left extent of the initial fair region and distance to the further mass cutoff. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:cutoff]{p.~\pageref*{def:cutoff}}}\\[5pt]
+$m$ & Moving lower bound on particle locations. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:retreat]{p.~\pageref*{def:retreat}}}\\[5pt]
+$d$ & Width of an endpoint strip for interval approximation. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:strips]{p.~\pageref*{def:strips}}}\\[5pt]
+$L^p$ & Convergence in the norm of order $p$ for every finite $p\ge1$. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:moments]{p.~\pageref*{def:moments}}}\\[5pt]
+$U_x,U_t,\partial_x$ & Weak spatial and time derivatives of the primitive, and spatial differentiation. & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \mbox{\hyperref[def:primitive]{p.~\pageref*{def:primitive}}}\\[5pt]
+$R$ & Length providing both capped masses for the filling time bound. & \hyperref[sec:selection]{\S\ref*{sec:selection}} & \mbox{\hyperref[def:timebound]{p.~\pageref*{def:timebound}}}\\[5pt]
+$v_0,v,W_0,W$ & Lower capped initial data, their solution, initial integral and Hopf--Lax primitive. & \hyperref[sec:selection]{\S\ref*{sec:selection}} & \mbox{\hyperref[def:lax]{p.~\pageref*{def:lax}}}\\[5pt]
+Hopf--Lax formula & Minimization of initial mass plus the convex dual cost for the capped solution. & \hyperref[sec:selection]{\S\ref*{sec:selection}} & \mbox{\hyperref[def:lax]{p.~\pageref*{def:lax}}}\\[5pt]
+$K,\alpha,p$ & Restricted convex dual, speed argument and trial density. & \hyperref[sec:selection]{\S\ref*{sec:selection}} & \mbox{\hyperref[def:lax]{p.~\pageref*{def:lax}}}\\[5pt]
+$d$ & Auxiliary density cap below one half for the uniformly convex extension. & \hyperref[sec:selection]{\S\ref*{sec:selection}} & \mbox{\hyperref[def:cap]{p.~\pageref*{def:cap}}}\\[5pt]
+$\ind_E$ & Indicator of a set or condition $E$. & \hyperref[sec:selection]{\S\ref*{sec:selection}} & \mbox{\hyperref[def:indicator]{p.~\pageref*{def:indicator}}}\\[5pt]
+$\eta_i$ & Site subscript with time suppressed. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:sites]{p.~\pageref*{def:sites}}}\\[5pt]
+$j_i$ & Net rightward crossing rate at cut $i$. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:current]{p.~\pageref*{def:current}}}\\[5pt]
+$b_i$ & Signed rate of a length-two move starting at site $i$. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:sites]{p.~\pageref*{def:sites}}}\\[5pt]
+Boundary current & At the first cut the length-two term from start zero is absent. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:cutone]{p.~\pageref*{def:cutone}}}\\[5pt]
+$k,\xi,\nu_k,\mathcal A$ & Comparison density, equilibrium line copy, its invariant law and coupled generator. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:couple]{p.~\pageref*{def:couple}}}\\[5pt]
+$z,\vee,w^+,e_i$ & Upper configuration, coordinatewise maximum, positive part and positive discrepancy. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:couple]{p.~\pageref*{def:couple}}}\\[5pt]
+$q_i,d_i$ & Discrepancy flux and nonnegative loss from taking the maximum after a mark. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:loss]{p.~\pageref*{def:loss}}}\\[5pt]
+$\delta_y,\operatorname{Law},\mu^k_{t,x}$ & Point mass, distribution and limiting coupled law at a space-time point. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:laws]{p.~\pageref*{def:laws}}}\\[5pt]
+$m,n,h,C$ & Support length, generator iteration count, iteration index and a finite generic constant in the cylinder bound. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:core]{p.~\pageref*{def:core}}}\\[5pt]
+$\|\cdot\|_\infty,O(\cdot)$ & Supremum norm and bound up to a constant independent of the limiting parameter. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:bounds]{p.~\pageref*{def:bounds}}}\\[5pt]
+$r,\lambda_{t,x}$ & Spatial density in the first marginal and its mixing probability. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:mixture]{p.~\pageref*{def:mixture}}}\\[5pt]
+$E_k,Q_k$ & Positive-part entropy and its entropy flux, the conditional means of discrepancy and flux. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[eq:pair]{p.~\pageref*{eq:pair}}}\\[5pt]
+$\lambda$ & Mixing law with space and time arguments suppressed. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:means]{p.~\pageref*{def:means}}}\\[5pt]
+$\phi,\phi_i,\partial_t$ & Smooth weight with compact support, its value at $(t,i/L)$ and time differentiation. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:phi]{p.~\pageref*{def:phi}}}\\[5pt]
+$Y,\langle Y\rangle_L$ & Array at accelerated times and normalized integral of its expected sum. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:bracket]{p.~\pageref*{def:bracket}}}\\[5pt]
+$K_0,Z_L$ & Interior rectangle and integrated discrepancy loss there. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:bracket]{p.~\pageref*{def:bracket}}}\\[5pt]
+$\chi,\chi_i$ & Smooth cutoff dominating the rectangle indicator and its sampled value. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:cutofflocal]{p.~\pageref*{def:cutofflocal}}}\\[5pt]
+$V,V_i,B_i,m$ & Mollified primitive, sampled value, displaced height error and integer displacement. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:displaced]{p.~\pageref*{def:displaced}}}\\[5pt]
+$C_\phi$ & Constant in the error bound depending on the smooth test. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:error]{p.~\pageref*{def:error}}}\\[5pt]
+$N$ & Final displacement in the spatial average taken after the scaling limit. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:average]{p.~\pageref*{def:average}}}\\[5pt]
+$Q$ & Entropy flux paired with $F$, the integral of the squared characteristic speed from zero. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:det]{p.~\pageref*{def:det}}}\\[5pt]
+$\ell,a$ & Distance between the two densities and offset of their midpoint from one half. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:variance]{p.~\pageref*{def:variance}}}\\[5pt]
+$J,D_L^k(s,J)$ & Interior interval and mean absolute discrepancy sum divided by $L$ at Euler time $s$. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:slice]{p.~\pageref*{def:slice}}}\\[5pt]
+$s,v,h$ & Earlier and later Euler times and width parameter for the earlier averaging interval. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:earlier]{p.~\pageref*{def:earlier}}}\\[5pt]
+$S_g,|S_g|,O_g$ & Finite support of the observable, its size and a bound whose constant may depend on $g$. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:support]{p.~\pageref*{def:support}}}\\[5pt]
+$D$ & Distance of the auxiliary wall from the origin in Euler units. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:chain]{p.~\pageref*{def:chain}}}\\[5pt]
+$n,\lceil\cdot\rceil,\mathrm e$ & Backward list length, upward rounding and base of natural logarithms. & \hyperref[sec:local]{\S\ref*{sec:local}} & \mbox{\hyperref[def:backward]{p.~\pageref*{def:backward}}}\\[5pt]
+$\nu,\mathbf0,\mathbf1,\R_+$ & Stationary law in the conjecture, empty and full configurations and open positive ray. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:quote]{p.~\pageref*{def:quote}}}\\[5pt]
+$\mathcal Y_\varepsilon$ & Centered and rescaled stationary density field. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:quote]{p.~\pageref*{def:quote}}}\\[5pt]
+$\varepsilon,x,f$ & Mesh, positive integer site and test function in the stationary field. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:quote]{p.~\pageref*{def:quote}}}\\[5pt]
+$\sim,\log$ & Sampling from a law and the natural logarithm. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:quote]{p.~\pageref*{def:quote}}}\\[5pt]
+$\mathcal Y_\infty,\Longrightarrow$ & Proposed Gaussian field and convergence in distribution. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:limit]{p.~\pageref*{def:limit}}}\\[5pt]
+$\pi_1$ & Stationary one-particle law. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:one]{p.~\pageref*{def:one}}}\\[5pt]
+$q,p_j,p_1$ & Geometric ratio, unnormalized site weights and first-site weight. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:weights]{p.~\pageref*{def:weights}}}\\[5pt]
+$o(1)$ & Remainder tending to zero as the spatial mesh tends to zero. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:small]{p.~\pageref*{def:small}}}\\[5pt]
+$n,x_i,w_i,P,P(s)$ & Particle count, ranked site, rank weight, sum of weights and its value at time $s$. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:finite]{p.~\pageref*{def:finite}}}\\[5pt]
+Group head & First rank or a rank preceded by a gap of at least three sites. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:group]{p.~\pageref*{def:group}}}\\[5pt]
+$N_s$ & Dominating Poisson count up to physical time $s$. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:poisson]{p.~\pageref*{def:poisson}}}\\[5pt]
+$\mathcal L$ & Generator of the ray process in microscopic time. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:finite]{p.~\pageref*{def:finite}}}\\[5pt]
+$\pi_n$ & Unique stationary probability for exactly $n$ particles. & \hyperref[sec:station]{\S\ref*{sec:station}} & \mbox{\hyperref[def:sector]{p.~\pageref*{def:sector}}}\\[5pt]
+Infinite sector & Configurations with infinitely many particles and infinitely many holes. & \hyperref[sec:late]{\S\ref*{sec:late}} & \mbox{\hyperref[def:restart]{p.~\pageref*{def:restart}}}\\[5pt]
+Uniform restart & Uniform mean error bound for deterministic starts in the infinite sector after their respective waiting times. & \hyperref[sec:late]{\S\ref*{sec:late}} & \mbox{\hyperref[th:late]{p.~\pageref*{th:late}}}\\[5pt]
+$n_L,M_L$ & Required count of each color and minimal initial prefix providing both counts. & \hyperref[sec:late]{\S\ref*{sec:late}} & \mbox{\hyperref[def:restart]{p.~\pageref*{def:restart}}}\\[5pt]
+$v$ & Physical time of the restart before the last interval of duration $25XL$. & \hyperref[sec:late]{\S\ref*{sec:late}} & \mbox{\hyperref[def:confine]{p.~\pageref*{def:confine}}}\\[5pt]
+Stationary prefix limit & Mean convergence on growing prefixes under a law with infinitely many of each color. & \hyperref[sec:late]{\S\ref*{sec:late}} & \mbox{\hyperref[def:station]{p.~\pageref*{def:station}}}\\[5pt]
+Fair product on the ray & Independent fair bits, with zero expected current but nonzero drift of the first pair product. & \hyperref[sec:late]{\S\ref*{sec:late}} & \mbox{\hyperref[def:fair]{p.~\pageref*{def:fair}}}\\[5pt]
+Known prefix & Initial segment determined independently of the unknown tail at the current frame. & \hyperref[sec:sim]{\S\ref*{sec:sim}} & \mbox{\hyperref[def:known]{p.~\pageref*{def:known}}}\\[5pt]
+$k$ (simulation) & Profile code in the path generator and seed. & \hyperref[sec:sim]{\S\ref*{sec:sim}} & \mbox{\hyperref[def:seed]{p.~\pageref*{def:seed}}}\\[5pt]
+$t_*$ & Euler time of the two-shock interaction. & \hyperref[sec:sim]{\S\ref*{sec:sim}} & \mbox{\hyperref[def:interact]{p.~\pageref*{def:interact}}}\\[5pt]
+$f,L=1/\varepsilon$ & Smooth unit-height bump and inverse field mesh used in the stationary experiment. & \hyperref[sec:sim]{\S\ref*{sec:sim}} & \mbox{\hyperref[def:simtest]{p.~\pageref*{def:simtest}}}\\[5pt]
+Signed rate average & Spatial integral of the flux over the first unit interval from quarter density. & \hyperref[sec:sim]{\S\ref*{sec:sim}} & \mbox{\hyperref[def:signed]{p.~\pageref*{def:signed}}}\\[5pt]
+Restart examples & Minimal supplying prefixes for alternating bits and particles at squares. & \hyperref[sec:sim]{\S\ref*{sec:sim}} & \mbox{\hyperref[def:examples]{p.~\pageref*{def:examples}}}\\[5pt]
+\bottomrule
+\end{longtable}
+\end{document}
